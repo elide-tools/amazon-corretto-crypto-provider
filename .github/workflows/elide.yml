@@ -121,7 +121,7 @@ jobs:
             echo "version=$TOOLCHAIN_VERSION" >> "$GITHUB_OUTPUT"
           fi
       # Same commit as TOOLCHAIN_ACTION_REF in elide/toolchain.env.
-      - uses: elide-dev/toolchain/action@4677dd77b520b609bb0e548e6e7a4dadadbb2d14 # v2026.11.1
+      - uses: elide-dev/toolchain/action@acef6ee8dc25b591ec77ed81ff1a9837ad5ecfa6 # v2026.12.5
         with:
           version: ${{ steps.tc.outputs.version || 'latest' }}
           archive: ${{ steps.tc.outputs.archive }}

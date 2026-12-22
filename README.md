@@ -172,8 +172,8 @@ other provider to try.
 
 A PKCS#8 ML-KEM private key carries one of the three formats in
 [RFC 9935 Section 6](https://datatracker.ietf.org/doc/html/rfc9935#section-6). ACCP imports the
-`seed` and `expandedKey` formats in every build. It rejects the `both` format with
-`InvalidKeySpecException`, because no AWS-LC version ACCP pins decodes that one.
+`seed` and `expandedKey` formats in every build. It accepts the `both` format when the
+linked AWS-LC decodes it, as v5.19.0 does; ACCP-FIPS rejects it with `InvalidKeySpecException`.
 
 This matters because `both` is what BouncyCastle's `getEncoded()` returns by default. Ask a
 BouncyCastle key for one of the other two formats before importing it:
@@ -207,7 +207,7 @@ ACCP did not track a FIPS branch/release version of AWS-LC until ACCP v2.3.0. Be
 | 2.4.0               | 1.30.1         | 2.0.13              |
 | 2.4.1               | 1.30.1         | 2.0.13              |
 | 2.5.0               | 1.47.0         | 3.0.0               |
-| 2.6.0               | 5.12.0         | 4.2.0               |
+| 2.6.0               | 5.19.0         | 4.2.0               |
 
 Notable differences between ACCP and ACCP-FIPS:
 * ACCP uses [the latest release of AWS-LC](https://github.com/aws/aws-lc/releases), whereas, ACCP-FIPS uses [a timestamped FIPS branch of AWS-LC](https://github.com/aws/aws-lc/branches).

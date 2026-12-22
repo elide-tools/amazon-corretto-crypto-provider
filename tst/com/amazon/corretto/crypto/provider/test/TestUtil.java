@@ -121,7 +121,7 @@ public class TestUtil {
   // these as substrings rather than anchoring either end. The FIPS pin is a release tag on the
   // AWS-LC FIPS 4 branch and carries no "FIPS" marker, so it cannot be matched as a family prefix
   // the way the AWS-LC-FIPS-3.x tags were.
-  private static final String AWSLC_MAIN_PIN = "v5.12.0";
+  private static final String AWSLC_MAIN_PIN = "v5.19.0";
   private static final String AWSLC_FIPS_PIN = "v4.2.0";
 
   private static String awsLcVersionStr() {
